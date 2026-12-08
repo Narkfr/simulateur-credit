@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulateur de crédit</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Simulateur de crédit</h1>
+        <p class="sous-titre">
+          Mensualité, assurance, part à taux zéro et différé — le calcul tourne dans ton navigateur,
+          rien n’est envoyé nulle part.
+        </p>
+      </header>
+
+      <form id="formulaire-credit" class="formulaire" novalidate>
+        <div class="champs">
+          <label for="capital">Capital emprunté (€)
+            <input id="capital" name="capital" type="number" min="1" step="100" value="25000" />
+          </label>
+
+          <label for="taux">Taux nominal annuel (%)
+            <input id="taux" name="taux" type="number" min="0" max="30" step="0.01" value="2.6" />
+          </label>
+
+          <label for="part-zero">Part à taux zéro (%)
+            <input id="part-zero" name="part-zero" type="number" min="0" max="100" step="1" value="0" />
+          </label>
+
+          <label for="duree">Durée totale (mois)
+            <input id="duree" name="duree" type="number" min="1" max="600" step="1" value="72" />
+          </label>
+
+          <label for="assurance">Assurance annuelle (% du capital)
+            <input id="assurance" name="assurance" type="number" min="0" max="10" step="0.01" value="0.36" />
+          </label>
+
+          <label for="frais">Frais de dossier (€)
+            <input id="frais" name="frais" type="number" min="0" step="10" value="0" />
+          </label>
+
+          <label for="differe">Différé (mois)
+            <input id="differe" name="differe" type="number" min="0" step="1" value="0" />
+          </label>
+
+          <label for="type-differe">Type de différé
+            <select id="type-differe" name="type-differe">
+              <option value="aucun" selected>aucun</option>
+              <option value="partiel">partiel — intérêts seuls</option>
+              <option value="total">total — rien à payer</option>
+            </select>
+          </label>
+
+          <label for="grille">Tableau
+            <select id="grille" name="grille">
+              <option value="mois" selected>mensualités</option>
+              <option value="an">annualisé</option>
+            </select>
+          </label>
+
+          <label class="case" for="assurance-reste">
+            <input id="assurance-reste" name="assurance-reste" type="checkbox" />
+            assurance calculée sur le capital restant
+          </label>
+        </div>
+
+        <button type="submit">Calculer</button>
+      </form>
+
+      <p id="zone-erreur" class="erreur" role="alert" hidden></p>
+
+      <section class="resume" aria-live="polite">
+        <p class="grand" id="resume-mensualite">—</p>
+        <div class="detail" id="resume-detail"></div>
+        <p class="note" id="note"></p>
+      </section>
+
+      <dl class="totaux" id="totaux"></dl>
+
+      <table class="tableau">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">mensualité</th>
+            <th scope="col">intérêts</th>
+            <th scope="col">capital</th>
+            <th scope="col">assurance</th>
+            <th scope="col">reste dû</th>
+          </tr>
+        </thead>
+        <tbody id="corps-tableau"></tbody>
+      </table>
+    </main>
+    <script type="module" src="./dist/ui.js"></script>
+  </body>
+</html>

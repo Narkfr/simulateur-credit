@@ -1,0 +1,209 @@
+/* Feuille unique, sans framework : lisibilité d'abord, thème clair et sombre. */
+
+:root {
+  color-scheme: light dark;
+  --fg: #1c1c1e;
+  --muted: #6b6b70;
+  --bg: #faf9f7;
+  --carte: #ffffff;
+  --ligne: #e6e3dd;
+  --accent: #2f6f4f;
+  --erreur: #b3402f;
+  --rayon: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #eceae6;
+    --muted: #9b9a96;
+    --bg: #17181a;
+    --carte: #1f2023;
+    --ligne: #2e3033;
+    --accent: #7bc39a;
+    --erreur: #e0806f;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 28px 18px 64px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+}
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+}
+
+.sous-titre {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  max-width: 60ch;
+}
+
+.formulaire .champs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px 18px;
+  margin-bottom: 10px;
+}
+
+.formulaire label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.formulaire input,
+.formulaire select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--fg);
+  font-size: 0.95rem;
+}
+
+.formulaire .case {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg);
+  font-size: 0.85rem;
+}
+
+.formulaire .case input {
+  width: auto;
+}
+
+.formulaire button {
+  margin-top: 8px;
+  padding: 9px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.erreur {
+  margin: 14px 0 0;
+  color: var(--erreur);
+  font-weight: 600;
+}
+
+.resume {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  align-items: flex-start;
+  margin: 20px 0 6px;
+  padding: 16px;
+  background: var(--carte);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+}
+
+.resume .grand {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.resume .detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.9rem;
+}
+
+.resume .note {
+  flex-basis: 100%;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.totaux {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 34px;
+  margin: 16px 0 22px;
+}
+
+.totaux div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.totaux dt {
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.totaux dd {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableau th,
+.tableau td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--ligne);
+  text-align: right;
+}
+
+.tableau th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tableau th:first-child,
+.tableau td:first-child {
+  text-align: left;
+}
+
+@media (max-width: 620px) {
+  .resume .grand {
+    font-size: 1.6rem;
+  }
+
+  .tableau {
+    font-size: 0.75rem;
+  }
+}
