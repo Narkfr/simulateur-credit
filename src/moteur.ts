@@ -16,6 +16,7 @@ import {
   MOIS_PAR_AN,
   POURCENTAGE_TOTAL,
 } from './constantes.js';
+import { formaterMontant, formaterTaux } from './format.js';
 import type {
   EcheanceTranche,
   EntreeCredit,
@@ -170,7 +171,7 @@ export function tauxEffectifGlobal(flux: readonly number[], net: number): string
     }
   }
   const tauxAnnuel = ((1 + (bas + haut) / 2) ** MOIS_PAR_AN - 1) * 100;
-  return `${tauxAnnuel.toFixed(2)} %`;
+  return formaterTaux(tauxAnnuel);
 }
 
 /** Note lisible qui résume la structure du prêt. */
@@ -183,7 +184,7 @@ function construireNote(
   const parties: string[] = [];
   if (capitalAuxTauxZero > 0) {
     parties.push(
-      `dont ${capitalAuxTauxZero.toFixed(2)} € à taux zéro (${String(entree.partAuxTauxZero)} %)`,
+      `dont ${formaterMontant(capitalAuxTauxZero)} à taux zéro (${String(entree.partAuxTauxZero)} %)`,
     );
   }
   const moisAmortissement = entree.duree - entree.differe;
@@ -191,11 +192,11 @@ function construireNote(
     parties.push('amortissement constant, sans différé');
   } else if (entree.typeDiffere === 'partiel') {
     parties.push(
-      `${String(entree.differe)} mois à ${interetsDiffere.toFixed(2)} € (intérêts seuls), puis ${mensualiteTotale.toFixed(2)} € pendant ${String(moisAmortissement)} mois`,
+      `${String(entree.differe)} mois à ${formaterMontant(interetsDiffere)} (intérêts seuls), puis ${formaterMontant(mensualiteTotale)} pendant ${String(moisAmortissement)} mois`,
     );
   } else {
     parties.push(
-      `${String(entree.differe)} mois sans versement, intérêts capitalisés ; la mensualité de ${mensualiteTotale.toFixed(2)} € ne couvre que ${String(moisAmortissement)} mois`,
+      `${String(entree.differe)} mois sans versement, intérêts capitalisés ; la mensualité de ${formaterMontant(mensualiteTotale)} ne couvre que ${String(moisAmortissement)} mois`,
     );
   }
   return parties.join(' ; ');

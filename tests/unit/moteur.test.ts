@@ -138,7 +138,7 @@ describe('calcul complet — valeurs de référence', () => {
 
   it('donne un TEG supérieur au taux nominal quand il y a une assurance', () => {
     const resultat = valide(calculerCredit(entree(), 'mois'));
-    const teg = Number.parseFloat(resultat.teg);
+    const teg = Number.parseFloat(resultat.teg.replace(',', '.'));
     expect(teg).toBeGreaterThan(2.6);
     expect(teg).toBeLessThan(6);
   });
