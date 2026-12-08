@@ -1,5 +1,7 @@
 # Simulateur de crédit
 
+**En ligne : <https://narkfr.github.io/simulateur-credit/>**
+
 Un simulateur de prêt immobilier qui tourne **entièrement dans ton navigateur**. Tu saisis le
 montant, le taux, la durée, et il te dit combien tu paies par mois, combien le crédit coûte au
 total et ce que ça donne mois par mois.
